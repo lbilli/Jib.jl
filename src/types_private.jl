@@ -166,10 +166,24 @@ mutable struct OrderState
   warningText::String
   completedTime::String
   completedStatus::String
+  averagePrice::Union{Float64,Nothing}
+  submittedQuantity::Union{Float64,Nothing}
+  currentPrice::Union{Float64,Nothing}
+  brokerToClientAssignedNumber::String
+  exchangeToFund::String
+  recentSubmitModifyTime::String
+  submitTime::String
+  routingStrategy::String
+  assignedTo::String
+  trailingKey::String
+  crossType::String
+  ticketOwnerSession::String
+  scaleProgress::Union{Int,Nothing}
 end
 OrderState() = OrderState(ns, fill(nothing, 12)..., ns, ns,
                           fill(nothing, 10)..., ns, OrderAllocation[],
-                          ns, ns, ns)
+                          ns, ns, ns, nothing, nothing, nothing,
+                          fill(ns, 9)..., nothing)
 
 
 TickAttrib =       NamedTuple{(:canAutoExecute, :pastLimit, :preOpen),NTuple{3,Bool}}

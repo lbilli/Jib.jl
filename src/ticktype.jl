@@ -113,4 +113,7 @@ const ticktype = ["BID_SIZE",                  #   0
                   "ODD_LOT_BID_SIZE",          # 107
                   "ODD_LOT_ASK_SIZE",          # 108
                   "ODD_LOT_BID_EXCH",          # 109
-                  "ODD_LOT_ASK_EXCH"]          # 110
+                  "ODD_LOT_ASK_EXCH",          # 110
+                  "UNKNOWN",
+                  "COMBO_IMPLIED_BID",         # 112
+                  "COMBO_IMPLIED_ASK"]         # 113

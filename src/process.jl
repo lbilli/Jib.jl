@@ -95,6 +95,7 @@ const process = Dict(
     pb = PB.deserialize(:OpenOrder, msg)
 
     o = pb[:order]
+    os = pb[:orderState]
 
     # Check orderId
     pb[:orderId] == o[:orderId] ||
@@ -103,8 +104,10 @@ const process = Dict(
     # Conversions
     todouble(o, :totalQuantity)
     todouble(o, :filledQuantity)
+    todouble(os, :suggestedSize)
+    todouble(os, :submittedQuantity)
 
-    for oa ∈ get(pb[:orderState], :orderAllocations, ()),
+    for oa ∈ get(os, :orderAllocations, ()),
         n ∈ (:position,
              :positionDesired,
              :positionAfter,
@@ -801,9 +804,14 @@ const process = Dict(
 
     pb = PB.deserialize(:CompletedOrder, msg)
 
+    o = pb[:order]
+    os = pb[:orderState]
+
     # Conversions
-    todouble(pb[:order], :totalQuantity)
-    todouble(pb[:order], :filledQuantity)
+    todouble(o, :totalQuantity)
+    todouble(o, :filledQuantity)
+    #todouble(os, :suggestedSize)
+    todouble(os, :submittedQuantity)
 
     contract::Contract,
     order::Order,
