@@ -141,6 +141,7 @@ mutable struct Order
   conditionsCancelOrder::Bool
   conditionsIgnoreRth::Bool
   conditionsIncludeOvernight::Bool
+  conditionsIncludeEarly::Bool
   extOperator::String
   softDollarTier::SoftDollarTier
   cashQty::Union{Float64,Nothing}
@@ -173,6 +174,7 @@ mutable struct Order
   professionalCustomer::Bool
   bondAccruedInterest::String
   includeOvernight::Bool
+  includeEarly::Bool
   manualOrderIndicator::Union{Int,Nothing}
   submitter::String
   deactivate::Bool
@@ -194,10 +196,10 @@ Order() = Order(0, 0, 0, ns, 0, ns, nothing, nothing, ns, ns, ns, ns, 0, ns, tru
                 fill(nothing, 9)..., false, nothing, nothing, false, ns, ns, ns,
                 nothing, fill(ns, 5)..., (;), (;), ns, false, false, false,
                 ns, Float64[], (;), 0, 0, false, 0, ns, ns, fill(nothing, 4)..., 0,
-                nothing, AbstractCondition[], false, false, false, ns,
+                nothing, AbstractCondition[], false, false, false, false, ns,
                 SoftDollarTier(), nothing, ns, ns, ns, ns, false, false, false, ns, nothing,
                 nothing, false, ns, false, fill(nothing, 5)..., ns, ns, fill(nothing, 5)...,
-                ns, false, ns, false, nothing, ns, false, false, false, false,
+                ns, false, ns, false, false, nothing, ns, false, false, false, false,
                 nothing, nothing, nothing, ns, nothing, ns)
 
 

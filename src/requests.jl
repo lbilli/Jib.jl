@@ -102,6 +102,12 @@ function placeOrder(ib::Connection, id::Int, contract::Contract, order::Order)
     isnothing(val) || (o[n] = Int(val))
   end
 
+  if ib.version < Client.EARLY_SESSION
+    for n ∈ (:includeEarly, :conditionsIncludeEarly)
+      PB.has(o, n) && error("Order parameter :$n not supported")
+    end
+  end
+
   ao = maptopb!(PB.Message(:AttachedOrders),
                 (n => getfield(order, n) for n ∈ (:slOrderId,
                                                   :slOrderType,

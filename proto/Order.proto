@@ -209,4 +209,6 @@ message Order {
     optional int32 hedgeMaxSize = 144;
 
     optional bool conditionsIncludeOvernight = 145;
+    optional bool includeEarly = 146;
+    optional bool conditionsIncludeEarly = 147;
 }
